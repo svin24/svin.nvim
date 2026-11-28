@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "accent-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795855388,
+        "narHash": "sha256-SMrdPm9q+C6SY6DErY4Z3KOx7MH268EgQ74OKOXwY1s=",
+        "owner": "svin24",
+        "repo": "accent.nvim",
+        "rev": "2f0ee230699e370e3fc20cdcb41d32d64a080650",
+        "type": "github"
+      },
+      "original": {
+        "owner": "svin24",
+        "repo": "accent.nvim",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -23,12 +39,12 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795370043,
-        "narHash": "sha256-s/0jq8usZtLVOolYBwmyUmd3JsfAu7w3FU+a0dgMqSY=",
-        "rev": "0dc498bfe49baeb18b0f9891e800b53bb2603193",
-        "revCount": 1019370,
+        "lastModified": 1795502373,
+        "narHash": "sha256-CiSQ3/bsP5gXG2SQzOgwhqwl9MkBRhQQqJd3YmpaYL4=",
+        "rev": "5b31ff946309736077f0c4ee23bb85d0a0a1c181",
+        "revCount": 1019488,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2605.1019370%2Brev-0dc498bfe49baeb18b0f9891e800b53bb2603193/01a2097a-f07f-7c91-8ec8-7c71ed8ae403/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2605.1019488%2Brev-5b31ff946309736077f0c4ee23bb85d0a0a1c181/01a220a8-803b-7241-9067-cd820ec3e3cb/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -74,6 +90,7 @@
     },
     "root": {
       "inputs": {
+        "accent-nvim": "accent-nvim",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim"
       }

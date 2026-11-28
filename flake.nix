@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0";
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    accent-nvim = {
+      url = "github:svin24/accent.nvim";
+      flake = false;
+    };
   };
 
   outputs =
@@ -11,8 +15,21 @@
       self,
       nixpkgs,
       nixvim,
+      accent-nvim,
     }:
     let
+      # accent.nvim colorscheme, built from the flake input.
+      accentModule =
+        { pkgs, ... }:
+        {
+          extraPlugins = [
+            (pkgs.vimUtils.buildVimPlugin {
+              pname = "accent.nvim";
+              version = accent-nvim.shortRev or "dirty";
+              src = accent-nvim;
+            })
+          ];
+        };
       systems = [
         "x86_64-linux"
         "aarch64-linux"
@@ -28,7 +45,10 @@
           enable = true;
           vimAlias = true;
           defaultEditor = true;
-          imports = [ ./nix/config.nix ];
+          imports = [
+            accentModule
+            ./nix/config.nix
+          ];
         };
       };
       homeManagerModules.default = self.homeModules.default;
@@ -41,7 +61,12 @@
         {
           default = nixvim.legacyPackages.${system}.makeNixvimWithModule {
             inherit pkgs;
-            module = ./nix/config.nix;
+            module = {
+              imports = [
+                accentModule
+                ./nix/config.nix
+              ];
+            };
           };
         }
       );

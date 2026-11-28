@@ -310,10 +310,11 @@
   ];
 
   extraConfigLua = ''
-    -- Terminal: 16-color ANSI scheme. Neovide: truecolor + habamax.
+    -- Terminal: 16-color ANSI scheme. Neovide: truecolor + accent.
+    require('accent').setup({ accent_color = 'orange' })
     if vim.g.neovide then
       vim.o.termguicolors = true
-      vim.cmd.colorscheme('habamax')
+      vim.cmd.colorscheme('accent')
     else
       vim.o.termguicolors = false
       vim.cmd.colorscheme('terminal')
