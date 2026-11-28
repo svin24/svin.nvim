@@ -8,8 +8,10 @@
     tabstop = 2;
     shiftwidth = 2;
     showmode = false;
-    # Inherit terminal ANSI palette with colors/terminal.lua (Neovide overrides below).
-    termguicolors = false;
+    # Pin dark: otherwise Nvim sets 'background' from the terminal's reported
+    # background color, which can flip accent into light mode.
+    background = "dark";
+    termguicolors = true;
     updatetime = 250;
     timeoutlen = 300;
     signcolumn = "yes";
@@ -38,7 +40,8 @@
     neovide_cursor_smooth_blink = false;
   };
 
-  # Custom 16-color scheme from the Lua config (cterm 0–15).
+  # Custom 16-color scheme from the Lua config (cterm 0–15), still available via
+  # :colorscheme terminal.
   extraFiles."colors/terminal.lua".source = ../colors/terminal.lua;
 
   keymaps = [
@@ -310,15 +313,8 @@
   ];
 
   extraConfigLua = ''
-    -- Terminal: 16-color ANSI scheme. Neovide: truecolor + accent.
     require('accent').setup({ accent_color = 'orange' })
-    if vim.g.neovide then
-      vim.o.termguicolors = true
-      vim.cmd.colorscheme('accent')
-    else
-      vim.o.termguicolors = false
-      vim.cmd.colorscheme('terminal')
-    end
+    vim.cmd.colorscheme('accent')
 
     require('which-key').add({
       -- Matches <leader>s* telescope maps (was incorrectly labelled <leader>f).
