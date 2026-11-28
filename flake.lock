@@ -1,13 +1,17 @@
 {
   "nodes": {
     "accent-nvim": {
-      "flake": false,
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1795855388,
-        "narHash": "sha256-SMrdPm9q+C6SY6DErY4Z3KOx7MH268EgQ74OKOXwY1s=",
+        "lastModified": 1795856258,
+        "narHash": "sha256-EYKOjal489KI1/386VUBhLgU+bggjeB5C7/7iEHNWXQ=",
         "owner": "svin24",
         "repo": "accent.nvim",
-        "rev": "2f0ee230699e370e3fc20cdcb41d32d64a080650",
+        "rev": "a7d5a228aa9b733293873b724920992567c09664",
         "type": "github"
       },
       "original": {

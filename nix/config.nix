@@ -40,6 +40,17 @@
     neovide_cursor_smooth_blink = false;
   };
 
+  colorschemes.accent = {
+    enable = true;
+    settings = {
+      # colors (and the accent, when accent_color is unset) come from the
+      # terminal theme; Neovide falls back to the built-in palette
+      terminal_palette = true;
+      # keep the terminal theme's own background
+      no_bg = true;
+    };
+  };
+
   # Custom 16-color scheme from the Lua config (cterm 0–15), still available via
   # :colorscheme terminal.
   extraFiles."colors/terminal.lua".source = ../colors/terminal.lua;
@@ -313,10 +324,6 @@
   ];
 
   extraConfigLua = ''
-    -- no_bg: keep the terminal theme's own background.
-    require('accent').setup({ accent_color = 'orange', no_bg = true })
-    vim.cmd.colorscheme('accent')
-
     require('which-key').add({
       -- Matches <leader>s* telescope maps (was incorrectly labelled <leader>f).
       { '<leader>s', group = 'Search' },

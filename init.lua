@@ -106,9 +106,10 @@ require('lazy').setup({
 -- ==                         PLUGIN CONFIGURATION                         == --
 -- ========================================================================== --
 
+-- terminal_palette: colors (and the accent) come from the terminal theme.
 -- no_bg: keep the terminal theme's own background.
 -- The 16-color ANSI scheme is still available via :colorscheme terminal.
-require('accent').setup({ accent_color = 'orange', no_bg = true })
+require('accent').setup({ terminal_palette = true, no_bg = true })
 vim.cmd.colorscheme('accent')
 
 -- See :help MiniAi-textobject-builtin
