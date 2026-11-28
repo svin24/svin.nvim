@@ -13,8 +13,10 @@ vim.o.hlsearch = false
 vim.o.tabstop = 2
 vim.o.shiftwidth = 2
 vim.o.showmode = false
--- Inherit terminal ANSI palette (Goal A). Pair with colorscheme "terminal".
-vim.o.termguicolors = false
+-- Pin dark: otherwise Nvim sets 'background' from the terminal's reported
+-- background color, which can flip accent into light mode.
+vim.o.background = 'dark'
+vim.o.termguicolors = true
 vim.o.updatetime = 250
 vim.o.timeoutlen = 300
 vim.o.signcolumn = 'yes'
@@ -63,6 +65,10 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({
+	{
+		'svin24/accent.nvim',
+		priority = 1000, -- load before other plugins so they pick up its colors
+	},
 	'folke/which-key.nvim',
 	{
 		'nvim-mini/mini.nvim',
@@ -100,8 +106,10 @@ require('lazy').setup({
 -- ==                         PLUGIN CONFIGURATION                         == --
 -- ========================================================================== --
 
--- 16-color scheme: uses cterm 0–15 from the terminal emulator.
-vim.cmd.colorscheme('terminal')
+-- no_bg: keep the terminal theme's own background.
+-- The 16-color ANSI scheme is still available via :colorscheme terminal.
+require('accent').setup({ accent_color = 'orange', no_bg = true })
+vim.cmd.colorscheme('accent')
 
 -- See :help MiniAi-textobject-builtin
 require('mini.ai').setup({ n_lines = 500 })

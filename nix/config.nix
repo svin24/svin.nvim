@@ -313,7 +313,8 @@
   ];
 
   extraConfigLua = ''
-    require('accent').setup({ accent_color = 'orange' })
+    -- no_bg: keep the terminal theme's own background.
+    require('accent').setup({ accent_color = 'orange', no_bg = true })
     vim.cmd.colorscheme('accent')
 
     require('which-key').add({
