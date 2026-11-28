@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795856258,
-        "narHash": "sha256-EYKOjal489KI1/386VUBhLgU+bggjeB5C7/7iEHNWXQ=",
+        "lastModified": 1795856906,
+        "narHash": "sha256-VIBZF3B121NwZVVyo2H+4k0cqDxJy53piE1XyCPxieM=",
         "owner": "svin24",
         "repo": "accent.nvim",
-        "rev": "a7d5a228aa9b733293873b724920992567c09664",
+        "rev": "75c94a479ddd6ed905726de48d26f5218654fd0c",
         "type": "github"
       },
       "original": {
