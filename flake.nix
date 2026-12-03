@@ -33,6 +33,9 @@
           enable = true;
           vimAlias = true;
           defaultEditor = true;
+          # Host nixpkgs, not this flake's. Voyager's neovim is already cached;
+          # this flake's nixpkgs rebuilds tree-sitter via a cargo/gcc bootstrap.
+          nixpkgs.useGlobalPackages = true;
           imports = [
             accent-nvim.nixvimModules.default
             ./nix/config.nix

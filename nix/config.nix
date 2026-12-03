@@ -8,6 +8,9 @@
   enableMan = false;
   withPython3 = false;
   withRuby = false;
+  # Telescope enables this with mkDefault. bat is Rust; a cache miss builds
+  # cargo, which bootstraps gcc.
+  dependencies.bat.enable = false;
 
   opts = {
     number = true;
@@ -349,8 +352,6 @@
     })
   '';
 
-  # LSPs and formatters stay on PATH (devenv). Do not vendor them here.
-  extraPackages = with pkgs; [
-    tree-sitter
-  ];
+  # LSPs, formatters, and the tree-sitter CLI stay on PATH (devenv).
+  # The CLI is a patched Rust package; depending on it builds cargo and gcc-bootstrap.
 }
