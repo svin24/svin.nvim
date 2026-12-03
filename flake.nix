@@ -2,8 +2,13 @@
   description = "svin.nvim — personal Neovim config";
 
   inputs = {
-    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0";
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    # 0.1 is unstable (27.05), same release as the NixOS hosts. Nixvim main
+    # tracks that release; nixos-26.05 does not.
+    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
+    nixvim = {
+      url = "github:nix-community/nixvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     accent-nvim = {
       url = "github:svin24/accent.nvim";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -33,8 +38,8 @@
           enable = true;
           vimAlias = true;
           defaultEditor = true;
-          # Host nixpkgs, not this flake's. Voyager's neovim is already cached;
-          # this flake's nixpkgs rebuilds tree-sitter via a cargo/gcc bootstrap.
+          # Same 27.05 pkgs as the host, so the release check stays quiet and
+          # Voyager reuses its cached neovim instead of a second nixpkgs.
           nixpkgs.useGlobalPackages = true;
           imports = [
             accent-nvim.nixvimModules.default
