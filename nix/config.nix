@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   # nixvim-print-init pulls bat, whose build needs cargo and gcc.
   # enableMan builds the nixvim man pages with pandoc and Python.
@@ -222,7 +222,10 @@
 
     treesitter = {
       enable = true;
-      grammarPackages = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
+      # Parsers from the nixpkgs nvim-treesitter package this module installs.
+      # Do not use a second pkgs.vimPlugins copy; its queries can disagree.
+      package = pkgs.vimPlugins.nvim-treesitter;
+      grammarPackages = with config.plugins.treesitter.package.builtGrammars; [
         lua
         vim
         vimdoc
