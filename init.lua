@@ -75,16 +75,6 @@ require('lazy').setup({
 		branch = mini.branch,
 	},
 	'neovim/nvim-lspconfig',
-	{
-		'williamboman/mason.nvim',
-		build = function()
-			-- `:MasonUpdate` is only available after mason.setup() defines user commands.
-			-- Use the Lua API in build to avoid command timing issues.
-			require('mason').setup({})
-			require('mason-registry').refresh()
-		end,
-	},
-	'williamboman/mason-lspconfig.nvim',
 	'nvim-lua/plenary.nvim',
 	'nvim-telescope/telescope.nvim',
 	{
@@ -319,13 +309,5 @@ vim.lsp.config('nil_ls', {
 	}
 })
 
-local lsp_servers = {
-	'lua_ls',
-	'clangd',
-}
-
-require('mason').setup({})
-require('mason-lspconfig').setup({
-	ensure_installed = lsp_servers,
-	automatic_enable = true,
-})
+-- Binaries come from devenv (or anything else on PATH). Do not install them.
+vim.lsp.enable({ 'lua_ls', 'clangd', 'nil_ls' })

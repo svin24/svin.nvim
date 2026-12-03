@@ -275,7 +275,7 @@
       };
     };
 
-    # Odin — Nix-only addition (not in the Lua/mason list).
+    # Odin — configured here so devenv's ols is picked up. Not in the Lua list.
     ols = {
       enable = true;
       package = null;
