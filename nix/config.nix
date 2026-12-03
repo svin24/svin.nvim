@@ -40,11 +40,12 @@
     neovide_cursor_smooth_blink = false;
   };
 
+  # Default: accent.nvim's terminal palette. The accent is the terminal
+  # theme's most saturated ANSI color; Neovide falls back to the built-in palette.
+  colorscheme = "accent";
   colorschemes.accent = {
     enable = true;
     settings = {
-      # colors (and the accent, when accent_color is unset) come from the
-      # terminal theme; Neovide falls back to the built-in palette
       terminal_palette = true;
       # keep the terminal theme's own background
       no_bg = true;
@@ -220,59 +221,64 @@
       settings.highlight.enable = true;
     };
 
-    lsp = {
-      enable = true;
-      servers = {
-        lua_ls = {
-          enable = true;
-          # Richer than the empty Lua={} in init.lua; mirrors .luarc.json.
-          settings = {
-            Lua = {
-              runtime = {
-                version = "LuaJIT";
-                path = [
-                  "lua/?.lua"
-                  "lua/?/init.lua"
-                ];
-              };
-              workspace = {
-                checkThirdParty = false;
-              };
-            };
-          };
-        };
+    # nvim-lspconfig default configs. plugins.lsp is the old module this
+    # nixvim lock is replacing with plugins.lspconfig + lsp.servers.
+    lspconfig.enable = true;
+  };
 
-        clangd = {
-          enable = true;
-          extraOptions = {
-            cmd = [
-              "clangd"
-              "--background-index"
-              "--clang-tidy"
-              "--completion-style=bundled"
-              "--cross-file-rename"
-              "--header-insertion=iwyu"
+  # package = null: keep the client config, do not install the server.
+  # Binaries come from devenv (or anything else on PATH).
+  lsp.servers = {
+    lua_ls = {
+      enable = true;
+      package = null;
+      # Richer than the empty Lua={} in init.lua; mirrors .luarc.json.
+      config.settings = {
+        Lua = {
+          runtime = {
+            version = "LuaJIT";
+            path = [
+              "lua/?.lua"
+              "lua/?/init.lua"
             ];
           };
-        };
-
-        nil_ls = {
-          enable = true;
-          settings = {
-            nil = {
-              formatting = {
-                # Prefer nixfmt (nixpkgs-fmt is deprecated).
-                command = [ "nixfmt" ];
-              };
-            };
+          workspace = {
+            checkThirdParty = false;
           };
         };
+      };
+    };
 
-        # Odin — Nix-only addition (not in the Lua/mason list).
-        ols = {
-          enable = true;
+    clangd = {
+      enable = true;
+      package = null;
+      config.cmd = [
+        "clangd"
+        "--background-index"
+        "--clang-tidy"
+        "--completion-style=bundled"
+        "--cross-file-rename"
+        "--header-insertion=iwyu"
+      ];
+    };
+
+    nil_ls = {
+      enable = true;
+      package = null;
+      config.settings = {
+        nil = {
+          formatting = {
+            # Prefer nixfmt (nixpkgs-fmt is deprecated).
+            command = [ "nixfmt" ];
+          };
         };
       };
+    };
+
+    # Odin — Nix-only addition (not in the Lua/mason list).
+    ols = {
+      enable = true;
+      package = null;
     };
   };
 
@@ -334,12 +340,8 @@
     })
   '';
 
+  # LSPs and formatters stay on PATH (devenv). Do not vendor them here.
   extraPackages = with pkgs; [
-    lua-language-server
-    clang-tools
-    nil
-    nixfmt
     tree-sitter
-    ols
   ];
 }
