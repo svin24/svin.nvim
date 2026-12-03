@@ -1,5 +1,14 @@
 { pkgs, ... }:
 {
+  # nixvim-print-init pulls bat, whose build needs cargo and gcc.
+  # enableMan builds the nixvim man pages with pandoc and Python.
+  # Providers would wrap language runtimes into nvim. None of that belongs
+  # in this config; devenv supplies languages.
+  enablePrintInit = false;
+  enableMan = false;
+  withPython3 = false;
+  withRuby = false;
+
   opts = {
     number = true;
     ignorecase = true;
